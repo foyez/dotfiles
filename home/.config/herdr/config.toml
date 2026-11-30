@@ -1,4 +1,9 @@
-[keys]
-prefix = "ctrl+b"
-copy_mode  = "prefix+y"  # herdr's copy-mode entry key; copy-mode's own internal keys (v/space select, y/Enter copy, q/Esc cancel) aren't configurable
+onboarding = false
 
+[ui]
+# panes run edge to edge: only the divider line between splits stays
+pane_outer_borders = false
+pane_gaps = false
+pane_scrollbars = false
+# compact (the default) always shows workspace numbers and has no width setting
+sidebar_collapsed_mode = "hidden"

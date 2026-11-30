@@ -89,7 +89,7 @@ config.hide_tab_bar_if_only_one_tab = true
 config.initial_cols = 140 -- fits code + sidebar comfortably
 config.initial_rows = 38
 
--- config.window_padding = { left = 2, right = 2, top = 2, bottom = 2 }
+config.window_padding = { left = 12, right = 12, top = 0, bottom = 0 }
 
 -- Place a window on the left or right half of the active screen, full height.
 local function snap_half(gui_window, side)
@@ -123,7 +123,7 @@ local function same_text_hsb(actual, expected)
 		and actual.brightness == expected.brightness
 end
 
-wezterm.on("window-focus-changed", function(window)
+local function update_window_look(window)
 	local overrides = window:get_config_overrides() or {}
 	local text_hsb, opacity
 	if not window:is_focused() then
@@ -139,7 +139,9 @@ wezterm.on("window-focus-changed", function(window)
 	overrides.foreground_text_hsb = text_hsb
 	overrides.window_background_opacity = opacity
 	window:set_config_overrides(overrides)
-end)
+end
+
+wezterm.on("window-focus-changed", update_window_look)
 
 --------------------------------------------------------------------------------
 -- Prefix mode (herdr/tmux style)
